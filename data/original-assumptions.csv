@@ -1,0 +1,4 @@
+scenario,starting_customers,subscription_usd_per_customer_per_month,new_customers_per_month,monthly_churn_pct,fixed_operating_expenses_usd_per_month,variable_cost_pct_of_revenue
+Base,1000,100,50,2,60000,20
+Optimistic,1000,100,70,1,60000,20
+Downside,1000,100,30,4,60000,20

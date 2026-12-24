@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerline • SaaS forecast</title>
+<link rel="icon" href="/mark.svg">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><img width="30" height="30" alt="" src="/mark.svg">Ledgerline</div>
+  <span class="company"><i data-icon="Building2"></i>Orbit Labs</span>
+  <button id="guide"><i data-icon="BookOpen"></i>Model guide</button>
+  <span class="avatar">OL</span>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div><h1>SaaS forecast</h1><div class="meta"><i data-icon="CalendarDays"></i>Jan – Dec 2027 <span>·</span> USD</div></div>
+    <div class="actions">
+      <div class="switch" id="scenarios" role="group" aria-label="Scenario"></div>
+      <button class="primary" id="compare"><i data-icon="GitCompareArrows"></i>Compare</button>
+    </div>
+  </div>
+  <div class="dashboard">
+    <aside class="panel">
+      <div class="title"><h2><i data-icon="SlidersHorizontal"></i>Assumptions</h2>
+        <button id="reset" title="Reset this scenario"><i data-icon="RotateCcw"></i>Reset</button>
+      </div>
+      <div id="fields"></div>
+      <div id="status" role="status"></div>
+    </aside>
+    <div class="results">
+      <section id="summary" aria-label="Financial summary" aria-live="polite"></section>
+      <section class="panel performance">
+        <div class="title"><h2>Monthly performance</h2>
+          <div class="legend"><span>Revenue</span><span>Operating profit</span></div>
+          <div class="switch" id="mode">
+            <button title="Line chart" aria-label="Line chart" aria-pressed="true"><i data-icon="ChartLine"></i></button>
+            <button title="Bar chart" aria-label="Bar chart" aria-pressed="false"><i data-icon="ChartColumn"></i></button>
+          </div>
+        </div>
+        <div id="chart"></div>
+      </section>
+    </div>
+  </div>
+  <section class="panel forecast">
+    <div class="title"><h2><i data-icon="Table2"></i>Monthly forecast</h2>
+      <span class="hint"><i data-icon="MousePointerClick"></i>Select a cell to inspect its formula</span>
+    </div>
+    <div class="scroll"><table id="grid" aria-label="Monthly financial forecast"></table></div>
+  </section>
+  <footer>Orbit Labs · Synthetic financial model <span>Values rounded for display</span></footer>
+</main>
+<dialog aria-labelledby="modalTitle"><div class="title"><h2 id="modalTitle"></h2><button id="close" aria-label="Close"><i data-icon="X"></i></button></div><div id="body"></div></dialog>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
