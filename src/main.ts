@@ -2,7 +2,6 @@ import "@fontsource-variable/inter/index.css";
 import "./style.css";
 import {
   BookOpen,
-  Building2,
   CalendarDays,
   ChartColumn,
   ChartLine,
@@ -38,7 +37,6 @@ import { compare, inspect } from "./details.ts";
 
 const icons = {
   BookOpen,
-  Building2,
   CalendarDays,
   ChartColumn,
   ChartLine,

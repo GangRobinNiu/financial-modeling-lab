@@ -46,7 +46,7 @@ For offline use, open `dist/Ledgerline.html` in Chrome after running `npm run bu
 
 ## Deployment
 
-Each push to `main` triggers the [GitHub Pages workflow](.github/workflows/pages.yml). It installs the locked dependencies, runs unit tests and lint, then type-checks and builds the app. If all checks pass, it publishes only `dist/Ledgerline.html` as `index.html`. You can [view runs or redeploy from main](https://github.com/GangRobinNiu/financial-modeling-lab/actions/workflows/pages.yml).
+Each push to `main` triggers the [GitHub Pages workflow](.github/workflows/pages.yml). It runs unit tests, lint, type checking, the production build and Playwright tests in Chromium. If all checks pass, it publishes only `dist/Ledgerline.html` as `index.html`. You can [view runs or redeploy from main](https://github.com/GangRobinNiu/financial-modeling-lab/actions/workflows/pages.yml).
 
 ## Compare churn scenarios
 
@@ -63,15 +63,19 @@ The model and engine have no browser dependencies, so Node.js can run the same c
 
 ```sh
 npm test
-npm run typecheck
 npm run lint
-npm run build
 npx playwright install chromium
 npm run e2e
 npm run bench
 ```
 
-To use installed Google Chrome instead of downloading Chromium, set `$env:PW_CHANNEL="chrome"` in PowerShell before `npm run e2e`, or run `PW_CHANNEL=chrome npm run e2e` in a POSIX shell. The suite starts its own preview on loopback port 4191, reads the current build and refreshes five [screenshots](docs/screenshots). Rebuild after source changes.
+### Test a UI change
+
+`npm run e2e` type-checks and rebuilds the app, starts a local preview on port 4191, runs Playwright and closes the preview. On Windows, Playwright uses a detected Chrome installation, so you can skip the Chromium download. Set `PW_CHANNEL` to select a browser channel explicitly.
+
+1. Write the expected behavior in a Playwright test. Run a single file with `npm run e2e -- tests/header.spec.ts` and verify the failure before editing the UI.
+2. Make the change and rerun the same command. Inspect screenshots and failure traces in `test-results/` before the next run. Open a trace with `npx playwright show-trace <path-to-trace.zip>`.
+3. Run the full suite with `npm run e2e`. Normal runs leave the [documentation screenshots](docs/screenshots) untouched. Set `UPDATE_DOCS=1` for a run to refresh them deliberately.
 
 ## Model assumptions and limits
 

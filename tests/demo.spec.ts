@@ -4,7 +4,10 @@ import { pathToFileURL } from "node:url";
 async function capture(page: Page, name: string) {
   await page.evaluate(() => document.fonts.ready.then(() => true));
   const modal = await page.locator("dialog").isVisible();
-  await page.screenshot({ path: `docs/screenshots/${name}.png`, fullPage: !modal });
+  const path = process.env.UPDATE_DOCS === "1"
+    ? `docs/screenshots/${name}.png`
+    : test.info().outputPath(`${name}.png`);
+  await page.screenshot({ path, fullPage: !modal });
 }
 test("default forecast, downstream churn change and reset", async ({ page }) => {
   await page.goto("/");

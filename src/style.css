@@ -66,7 +66,6 @@ header {
 }
 .bar,
 .brand,
-.company,
 .meta,
 .heading,
 .actions,
@@ -78,7 +77,6 @@ article div,
 .legend span,
 .input,
 .hint,
-footer,
 #status {
   display: flex;
   align-items: center;
@@ -93,12 +91,16 @@ footer,
   font-weight: 690;
   letter-spacing: -0.7px;
 }
-.company {
+.model-label {
   border-left: 1px solid #405064;
   padding: 3px 0 3px 23px;
-  gap: 9px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.model-label span {
   font-weight: 500;
-  color: #e0e7ef;
+  color: #89ebd6;
+  white-space: nowrap;
 }
 #guide {
   margin-left: auto;
@@ -108,20 +110,8 @@ footer,
 #guide:hover {
   color: #5ee6ca;
 }
-.avatar {
-  background: #d5f6ec;
-  color: #105952;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  font-weight: 680;
-}
 .heading,
-.title,
-footer {
+.title {
   justify-content: space-between;
 }
 .heading {
@@ -475,6 +465,7 @@ th:first-child {
   color: #00695b;
 }
 footer {
+  text-align: right;
   padding: 16px 0 24px;
   color: var(--muted);
   font-size: 12px;
@@ -557,12 +548,18 @@ p + h3 {
   .wrap {
     width: 93%;
   }
-  .company,
-  .avatar {
-    display: none;
-  }
   .bar {
-    height: 55px;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 0;
+  }
+  .model-label {
+    order: 1;
+    width: 100%;
+    border: 0;
+    padding: 0;
+    font-size: 13px;
   }
   h1 {
     font-size: 24px;
@@ -643,10 +640,6 @@ p + h3 {
   table,
   footer {
     font-size: 11px;
-  }
-  footer {
-    flex-wrap: wrap;
-    gap: 6px;
   }
 }
 
