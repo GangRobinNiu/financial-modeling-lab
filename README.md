@@ -2,17 +2,31 @@
 
 This project explores how to build a financial calculation engine in TypeScript and use it for planning and forecasting.
 
-The first application, **Ledgerline**, models 12 months of revenue and operating profit for Orbit Labs, a fictional subscription business. Change customer growth, churn, pricing or costs, compare scenarios, and trace each result back to its inputs.
+The first application, **Ledgerline**, runs entirely in the browser. It models 12 months of revenue and operating profit for Orbit Labs, a fictional subscription business. Change customer growth, churn, pricing or costs, compare scenarios, and trace each result back to its inputs.
 
 [Architecture](docs/architecture.md) · [Verification](docs/verification-report.md) · [Performance](docs/performance.md)
 
 ![Base forecast with assumptions, performance trends and twelve monthly periods](docs/screenshots/base.png)
 
-## How the engine works
+## Client-side architecture
 
-- The [financial model](src/model.ts) defines six assumptions and 110 calculated cells. Each month starts with the previous month's ending customer count.
-- The [calculation engine](src/engine.ts) tracks dependencies between cells. Changing churn recalculates 85 of 110 cells. Changing fixed expenses recalculates 25.
-- An [independent calculation](tests/reference.ts) uses integer arithmetic to check the forecast month by month. The [benchmark](scripts/benchmark.ts) compares selective recalculation with a full pass across models of different sizes.
+Ledgerline uses **static hosting**. A host such as AWS Amplify Hosting serves the built files. The browser executes the JavaScript that powers the interface, financial model and calculation engine. No application server, API or database is required.
+
+```mermaid
+flowchart TD
+    Host[Static web host] -->|HTML, CSS, JavaScript and assets| UI
+    subgraph Browser[Browser tab]
+        UI[Assumptions and scenario controls] -->|Edited inputs| Model[Financial model]
+        Model -->|Validated inputs| Engine[Calculation engine]
+        Engine -->|Recalculated values| Results[Summary, chart and forecast table]
+    end
+```
+
+**At build time**, Node.js runs the build tools. The TypeScript compiler checks types, Vite bundles the application as JavaScript and CSS in `dist/`, and the [offline packaging script](scripts/offline.ts) creates a self-contained HTML file.
+
+**When you edit an assumption**, the [interface](src/main.ts) passes the change to the [financial model](src/model.ts). The model validates the inputs, and the [calculation engine](src/engine.ts) follows its dependency graph to update only the affected cells using decimal.js. Changing monthly churn recalculates 85 of 110 cells because each month's ending customer count feeds the next month. Changing fixed expenses recalculates just 25.
+
+Each tab keeps its own scenarios in memory. The app sends no edits to the host, and reloading the tab restores the original presets.
 
 ## Launch
 
@@ -39,6 +53,8 @@ With new subscriptions held constant, increasing monthly churn from 2% to 4% cut
 
 ## Verify
 
+The model and engine have no browser dependencies, so Node.js can run the same code in tests and benchmarks. An [independent calculation](tests/reference.ts) uses BigInt arithmetic to check the forecast month by month. The [benchmark](scripts/benchmark.ts) compares selective recalculation with a full pass across models of different sizes.
+
 ```sh
 npm test
 npm run typecheck
@@ -51,8 +67,8 @@ npm run bench
 
 To use installed Google Chrome instead of downloading Chromium, set `$env:PW_CHANNEL="chrome"` in PowerShell before `npm run e2e`, or run `PW_CHANNEL=chrome npm run e2e` in a POSIX shell. The suite starts its own preview on loopback port 4191, reads the current build and refreshes five [screenshots](docs/screenshots). Rebuild after source changes.
 
-## Design and limits
+## Model assumptions and limits
 
-TypeScript and decimal.js implement a typed dependency graph with 110 calculated cells per plan. A Vite client renders the forecast, line or bar chart and upstream formula links. The engine is independent of the DOM. A separate BigInt calculation checks the monthly results. The [preset inputs](data/original-assumptions.csv) and [monthly forecasts](data/monthly-forecast.csv) are sample exports.
+The model uses six assumptions and synthetic data. It assumes one subscription price, constant monthly drivers, expected fractional customer counts and full-month billing on ending customers. The [preset inputs](data/original-assumptions.csv) and [monthly forecasts](data/monthly-forecast.csv) are sample exports.
 
-The model uses synthetic data and assumes one subscription price, constant monthly drivers, expected fractional customer counts and full-month billing on ending customers. Edits live in the current browser tab and disappear on reload. The app has no collaboration, external integrations or arbitrary formula editor.
+The app has no collaboration, external integrations or arbitrary formula editor.
