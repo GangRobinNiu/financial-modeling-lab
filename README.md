@@ -1,5 +1,7 @@
 # Financial Modeling Lab
 
+**[Launch the live demo](https://gangrobinniu.github.io/financial-modeling-lab/)**
+
 This project explores how to build a financial calculation engine in TypeScript and use it for planning and forecasting.
 
 The first application, **Ledgerline**, runs entirely in the browser. It models 12 months of revenue and operating profit for Orbit Labs, a fictional subscription business. Change customer growth, churn, pricing or costs, compare scenarios, and trace each result back to its inputs.
@@ -10,11 +12,11 @@ The first application, **Ledgerline**, runs entirely in the browser. It models 1
 
 ## Client-side architecture
 
-Ledgerline uses **static hosting**. A host such as AWS Amplify Hosting serves the built files. The browser executes the JavaScript that powers the interface, financial model and calculation engine. No application server, API or database is required.
+Ledgerline uses **static hosting**. GitHub Pages serves a single HTML file with the JavaScript, styles, icons and fonts embedded. The browser executes the JavaScript that powers the interface, financial model and calculation engine. No application server, API or database is required.
 
 ```mermaid
 flowchart TD
-    Host[Static web host] -->|HTML, CSS, JavaScript and assets| UI
+    Host[GitHub Pages] -->|Self-contained HTML file| UI
     subgraph Browser[Browser tab]
         UI[Assumptions and scenario controls] -->|Edited inputs| Model[Financial model]
         Model -->|Validated inputs| Engine[Calculation engine]
@@ -41,6 +43,10 @@ npm run preview
 Open the printed loopback URL, normally http://127.0.0.1:4173/. For development use `npm run dev` instead of preview. Stop the server with Ctrl+C. Installation requires package access. The app itself uses local assets only.
 
 For offline use, open `dist/Ledgerline.html` in Chrome after running `npm run build`. The file embeds the app, font, icons and notices.
+
+## Deployment
+
+Each push to `main` triggers the [GitHub Pages workflow](.github/workflows/pages.yml). It installs the locked dependencies, runs unit tests and lint, then type-checks and builds the app. If all checks pass, it publishes only `dist/Ledgerline.html` as `index.html`. You can [view runs or redeploy from main](https://github.com/GangRobinNiu/financial-modeling-lab/actions/workflows/pages.yml).
 
 ## Compare churn scenarios
 
