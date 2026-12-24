@@ -1,6 +1,6 @@
 # How a forecast changes
 
-Orbit Labs is a fictional subscription business. The model answers a narrow question. What happens to operating profit if acquisition, retention, pricing or costs change? The forecast assumes a January–December 2027 calendar year and one USD subscription per customer.
+The model uses synthetic data for **Ledgerline**, a hypothetical SaaS company. It shows how changes in customer acquisition, retention, pricing and costs affect operating profit. The forecast covers January–December 2027 and assumes one USD subscription per customer.
 
 | Driver | Base | Optimistic | Downside |
 |---|---:|---:|---:|

@@ -203,10 +203,12 @@ el("#guide").onclick = () =>
   open(
     "Model guide",
     `
-  <h3>Orbit Labs · FY 2027</h3><p>Each month, churn applies to opening customers. New customers join after churn. All ending customers pay the full monthly subscription. December revenue is ending monthly recurring revenue (MRR).</p>
+  <h3>Ledgerline · FY 2027</h3>
+  <p>Ledgerline is a hypothetical SaaS company. All financial data is synthetic.</p>
+  <p>Each month, churn applies to opening customers. New customers join after churn. All ending customers pay the full monthly subscription. December revenue is ending monthly recurring revenue (MRR).</p>
   <h3>Try a what-if</h3><p>Set monthly churn to 4% and choose Compare. The original base stays fixed. Each scenario keeps its own edits until you reload. Reset restores the selected preset.</p>
   <h3>Follow the math</h3><p>Choose a forecast value to inspect its inputs. Variable cost is a share of revenue. Margin is annual operating profit divided by annual revenue. A dash means the ratio is undefined.</p>
-  <p>Expected customers stay fractional. Only displayed numbers are rounded. All data is synthetic and stays in this tab.</p>`,
+  <p>Expected customers stay fractional. Only displayed numbers are rounded. Your edits stay in this tab.</p>`,
   );
 select("Base");
 new ResizeObserver(draw).observe(el("#chart"));

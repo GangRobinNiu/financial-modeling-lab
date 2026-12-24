@@ -2,9 +2,9 @@
 
 **[Launch the live demo](https://gangrobinniu.github.io/financial-modeling-lab/)**
 
-This project explores how to build a financial calculation engine in TypeScript and use it for planning and forecasting.
+Financial Modeling Lab uses **synthetic financial data** to forecast 12 months of revenue and operating profit for **Ledgerline**, a hypothetical SaaS company.
 
-The first application, **Ledgerline**, runs entirely in the browser. It models 12 months of revenue and operating profit for Orbit Labs, a fictional subscription business. Change customer growth, churn, pricing or costs, compare scenarios, and trace each result back to its inputs.
+The TypeScript calculation engine runs entirely in your browser. Adjust customer acquisition, churn, pricing or costs to compare scenarios and trace each result back to its inputs.
 
 [Architecture](docs/architecture.md) · [Verification](docs/verification-report.md) · [Performance](docs/performance.md)
 
@@ -12,7 +12,7 @@ The first application, **Ledgerline**, runs entirely in the browser. It models 1
 
 ## Client-side architecture
 
-Ledgerline uses **static hosting**. GitHub Pages serves a single HTML file with the JavaScript, styles, icons and fonts embedded. The browser executes the JavaScript that powers the interface, financial model and calculation engine. No application server, API or database is required.
+The app uses **static hosting**. GitHub Pages serves a single HTML file with the JavaScript, styles, icons and fonts embedded. The browser executes the JavaScript that powers the interface, financial model and calculation engine. No application server, API or database is required.
 
 ```mermaid
 flowchart TD

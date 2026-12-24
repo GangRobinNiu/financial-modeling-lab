@@ -20,7 +20,10 @@ for (const [width, height] of [[320, 640], [390, 844], [741, 900], [1440, 1040]]
     await header.screenshot({ path: info.outputPath("header.png") });
 
     await header.getByRole("button", { name: "Model guide" }).click();
-    await expect(page.getByRole("dialog", { name: "Model guide" })).toBeVisible();
+    const guide = page.getByRole("dialog", { name: "Model guide" });
+    await expect(guide.getByRole("heading", { name: "Ledgerline · FY 2027" })).toBeVisible();
+    await expect(guide).toContainText("Ledgerline is a hypothetical SaaS company. All financial data is synthetic.");
+    await guide.screenshot({ path: info.outputPath("model-guide.png") });
   });
 }
 
