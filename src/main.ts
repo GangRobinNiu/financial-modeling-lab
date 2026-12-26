@@ -34,6 +34,7 @@ import {
 import { format, metrics, months, summaryText } from "./format.ts";
 import { chart } from "./chart.ts";
 import { compare, inspect } from "./details.ts";
+import { mountPublicModel, hubGuide, zoomGuide } from "./hubspot/view.ts";
 
 const icons = {
   BookOpen,
@@ -199,7 +200,7 @@ function open(title: string, html: string, wide = false) {
   if (!dialog.open) dialog.showModal();
 }
 el("#close").onclick = () => dialog.close();
-el("#guide").onclick = () =>
+const ledgerGuide = () =>
   open(
     "Model guide",
     `
@@ -210,6 +211,39 @@ el("#guide").onclick = () =>
   <h3>Follow the math</h3><p>Choose a forecast value to inspect its inputs. Variable cost is a share of revenue. Margin is annual operating profit divided by annual revenue. A dash means the ratio is undefined.</p>
   <p>Expected customers stay fractional. Only displayed numbers are rounded. Your edits stay in this tab.</p>`,
   );
+const selector = el<HTMLSelectElement>("#model");
+// Retain each model's controls, draft text and selected statement when it leaves the DOM.
+const publicViews = new Map<string, HTMLElement>();
+function switchModel() {
+  const id = selector.value;
+  const isLedger = id === "ledger",
+    zoom = id === "zoom";
+  const company = isLedger ? "Ledgerline" : zoom ? "Zoom" : "HubSpot";
+  el("#ledger").hidden = !isLedger;
+  const host = el("#hub");
+  host.hidden = isLedger;
+  el(".brand span").textContent = company;
+  el(".model-label span").textContent = isLedger ? "Synthetic financial model" : "Public filings";
+  document.title = company + (isLedger ? " • SaaS forecast" : " • Three statements");
+  el("#guide").onclick = isLedger
+    ? ledgerGuide
+    : () => open("Model guide", zoom ? zoomGuide : hubGuide);
+  if (isLedger) {
+    host.replaceChildren();
+    return;
+  }
+  const existing = publicViews.get(id);
+  if (existing) host.replaceChildren(existing);
+  else {
+    const view = document.createElement("div");
+    view.dataset.company = id;
+    host.replaceChildren(view);
+    mountPublicModel(view, open, paintIcons, zoom);
+    publicViews.set(id, view);
+  }
+}
+selector.onchange = switchModel;
+switchModel();
 select("Base");
 new ResizeObserver(draw).observe(el("#chart"));
 el("#compare").onclick = () =>

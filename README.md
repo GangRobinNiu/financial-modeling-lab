@@ -2,11 +2,11 @@
 
 **[Launch the live demo](https://gangrobinniu.github.io/financial-modeling-lab/)**
 
-Financial Modeling Lab uses **synthetic financial data** to forecast 12 months of revenue and operating profit for **Ledgerline**, a hypothetical SaaS company.
+Financial Modeling Lab has three independent models. **Ledgerline — Synthetic SaaS** opens by default and forecasts 12 months of revenue and operating profit. **HubSpot — Public filings** and **Zoom — Public filings** each connect eight reported quarters to an editable income statement, balance sheet and cash flow statement. HubSpot estimates Q4 2026 and forecasts January–December 2027. Zoom combines three reported quarters with a forecast for Q4 FY2027, then projects all four quarters of FY 2028 through January 31, 2028. All projections are independent educational exercises.
 
 The TypeScript calculation engine runs entirely in your browser. Adjust customer acquisition, churn, pricing or costs to compare scenarios and trace each result back to its inputs.
 
-[Architecture](docs/architecture.md) · [Verification](docs/verification-report.md) · [Performance](docs/performance.md)
+[Zoom walkthrough and sources](docs/zoom.md) · [HubSpot walkthrough and sources](docs/hubspot.md) · [Ledgerline architecture](docs/architecture.md) · [Ledgerline verification](docs/verification-report.md) · [Ledgerline performance](docs/performance.md)
 
 ![Base forecast with assumptions, performance trends and twelve monthly periods](docs/screenshots/base.png)
 
@@ -48,7 +48,19 @@ For offline use, open `dist/Ledgerline.html` in Chrome after running `npm run bu
 
 Each push to `main` triggers the [GitHub Pages workflow](.github/workflows/pages.yml). It runs unit tests, lint, type checking, the production build and Playwright tests in Chromium. If all checks pass, it publishes only `dist/Ledgerline.html` as `index.html`. You can [view runs or redeploy from main](https://github.com/GangRobinNiu/financial-modeling-lab/actions/workflows/pages.yml).
 
-## Compare churn scenarios
+## Explore HubSpot
+
+Select **HubSpot — Public filings** in the header. Click **Try +5% pricing** and inspect the annual revenue comparison. Reset, then set **Annual upfront** to 100 and compare Q1 2027 with the base. Revenue stays the same while collections and deferred revenue increase. Choose **Billing example** to follow one $1,200 contract. Click any statement amount to trace its inputs. **Reset scenario** affects HubSpot alone.
+
+Run `npm run hubspot:import` to verify the frozen filing data and export `.local/hubspot/2026-Q3-v1/quarterly.csv` in whole USD. After a build, `npm run bench:hubspot` measures the offline file, initial load, model switch and recalculation. See the [HubSpot notes](docs/hubspot.md) for source links, model limitations and optional SEC verification.
+
+## Explore Zoom
+
+Select **Zoom — Public filings** in the header. Click **FY 2028 revenue** to trace its four forecast quarters. **FY 2027 revenue** combines reported February–October 2026 revenue with the forecast for November 2026 through January 2027. **FY 2026 actual** links to the prior year's 10-K. Set **Effective from** to **Q1 FY2028**, then choose **Try +5% pricing**. FY 2027 stays at its base values. Use **Compare scenarios** to see how revenue and cash change across FY 2028. **Reset scenario** restores only Zoom.
+
+Run `npm run zoom:import` to validate the filing snapshot and export `.local/zoom/2026-10-v1/quarterly.csv` in whole USD and `review.json` with the calculation details. After a build, run `npm run bench:zoom` to measure load time and recalculation. The [Zoom walkthrough](docs/zoom.md) explains the dates, reported metrics, assumed Enterprise units and scenario results.
+
+## Compare Ledgerline churn scenarios
 
 With new subscriptions held constant, increasing monthly churn from 2% to 4% cuts annual operating profit by **$120,033.65**, or **28.98%**.
 
@@ -77,7 +89,7 @@ npm run bench
 2. Make the change and rerun the same command. Inspect screenshots and failure traces in `test-results/` before the next run. Open a trace with `npx playwright show-trace <path-to-trace.zip>`.
 3. Run the full suite with `npm run e2e`. Normal runs leave the [documentation screenshots](docs/screenshots) untouched. Set `UPDATE_DOCS=1` for a run to refresh them deliberately.
 
-## Model assumptions and limits
+## Ledgerline assumptions and limits
 
 The model uses six assumptions and synthetic data. It assumes one subscription price, constant monthly drivers, expected fractional customer counts and full-month billing on ending customers. The [preset inputs](data/original-assumptions.csv) and [monthly forecasts](data/monthly-forecast.csv) are sample exports.
 

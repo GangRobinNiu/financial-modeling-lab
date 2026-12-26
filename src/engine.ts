@@ -2,7 +2,18 @@ import { Decimal } from "decimal.js";
 
 const Amount = Decimal.clone({ precision: 96, rounding: Decimal.ROUND_HALF_UP });
 type Values = Record<string, Decimal>;
-const arity = { copy: 1, sum: 0, subtract: 2, multiply: 2, divide: 2, percent: 2, roll: 3 };
+const arity = {
+  copy: 1,
+  sum: 0,
+  subtract: 2,
+  multiply: 2,
+  divide: 2,
+  percent: 2,
+  roll: 3,
+  positive: 1,
+};
+export type ReadCell = (id: string) => Decimal;
+export type Check = (read: ReadCell) => void;
 export type Formula = { op: keyof typeof arity; refs: readonly string[] };
 export type Rules = Record<string, Formula>;
 
@@ -10,6 +21,8 @@ function evaluate(id: string, rule: Formula, read: (ref: string) => Decimal) {
   const args = rule.refs.map(read);
   const [a, b, c] = args;
   switch (rule.op) {
+    case "positive":
+      return a.isPositive() ? a : new Amount(0);
     case "copy":
       return a;
     case "sum":
@@ -37,7 +50,9 @@ export class Graph {
   private readonly rank = new Map<string, number>();
   recalculated = 0;
 
-  constructor(inputs: Record<string, string>, rules: Rules) {
+  private readonly check?: Check;
+  constructor(inputs: Record<string, string>, rules: Rules, check?: Check) {
+    this.check = check;
     for (const [id, raw] of Object.entries(inputs)) this.inputs[id] = this.parse(id, raw);
     for (const [id, { op, refs }] of Object.entries(rules)) {
       if (id in this.inputs) throw new Error(`Duplicate cell ${id}`);
@@ -127,6 +142,7 @@ export class Graph {
       if (!result.isFinite()) throw new Error(`Non-finite result in ${id}`);
       staged[id] = result;
     }
+    this.check?.(read);
     Object.assign(this.inputs, changed);
     Object.assign(this.cells, staged);
     this.recalculated = order.length;

@@ -37,9 +37,15 @@ export function inspect(model: Forecast, id: string) {
     formula.op === "roll"
       ? `${names[0]} + ${names[1]} − ${names[2]}`
       : names.join(
-          { multiply: " × ", percent: " × ", divide: " ÷ ", subtract: " − ", sum: " + ", copy: "" }[
-            formula.op
-          ],
+          {
+            multiply: " × ",
+            percent: " × ",
+            divide: " ÷ ",
+            subtract: " − ",
+            sum: " + ",
+            copy: "",
+            positive: "",
+          }[formula.op],
         );
   return `<div class="detail"><b>${result.label} · ${result.period}</b><strong>${result.number}</strong></div>
     <div class="formula"><em>ƒx</em> ${expression}</div>

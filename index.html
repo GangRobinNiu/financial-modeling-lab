@@ -8,11 +8,16 @@
 </head>
 <body>
 <header><div class="wrap bar">
-  <div class="brand"><img width="30" height="30" alt="" src="/mark.svg">Ledgerline</div>
+  <div class="brand"><img width="30" height="30" alt="" src="/mark.svg"><span>Ledgerline</span></div>
   <span class="model-label">Financial Modeling Lab · <span>Synthetic financial model</span></span>
+  <select id="model" aria-label="Model" autocomplete="off">
+    <option value="ledger">Ledgerline — Synthetic SaaS</option>
+    <option value="hub">HubSpot — Public filings</option>
+    <option value="zoom">Zoom — Public filings</option>
+  </select>
   <button id="guide"><i data-icon="BookOpen"></i>Model guide</button>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="ledger">
   <div class="heading">
     <div><h1>SaaS forecast</h1><div class="meta"><i data-icon="CalendarDays"></i>Jan – Dec 2027 <span>·</span> USD</div></div>
     <div class="actions">
@@ -50,6 +55,7 @@
   </section>
   <footer>Values rounded for display</footer>
 </main>
+<main class="wrap" id="hub" hidden></main>
 <dialog aria-labelledby="modalTitle"><div class="title"><h2 id="modalTitle"></h2><button id="close" aria-label="Close"><i data-icon="X"></i></button></div><div id="body"></div></dialog>
 <script type="module" src="/src/main.ts"></script>
 </body>

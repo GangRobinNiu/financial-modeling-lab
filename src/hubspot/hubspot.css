@@ -1,0 +1,583 @@
+#model,
+#hub select {
+  font:
+    550 13px "Inter Variable",
+    sans-serif;
+  padding: 8px 10px;
+  color: var(--ink);
+  border: 1px solid #cbd6df;
+  background: white;
+  border-radius: 7px;
+  cursor: pointer;
+}
+#model {
+  background: #20354c;
+  color: white;
+  border-color: #42576d;
+  margin-left: auto;
+}
+.bar #guide {
+  margin-left: 0;
+}
+#model:focus-visible,
+#hub select:focus-visible {
+  outline: 2px solid #16b5a0;
+}
+:where(#hub) h1 span {
+  color: var(--accent);
+}
+.hub-outlook {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+  padding: 12px 18px;
+  border-radius: 11px;
+  font-size: 13px;
+  color: #c5e2ee;
+  background: #192f47;
+}
+.hub-outlook button {
+  color: white;
+  gap: 10px;
+  min-height: 30px;
+}
+.hub-outlook button:where(:hover) {
+  color: #95f5de;
+}
+.hub-outlook strong {
+  font-size: 21px;
+  color: #86eed7;
+  letter-spacing: -0.5px;
+}
+.hub-outlook b {
+  font-size: 16px;
+}
+.hub-window {
+  margin-left: auto;
+  font-size: 12px;
+}
+#hub-price {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 13px;
+  padding: 6px 0;
+}
+#hub .heading p {
+  margin-top: 6px;
+}
+#hub .actions {
+  gap: 10px;
+}
+.hub-drivers .title label,
+#hub .actions label {
+  margin: 0;
+  min-height: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+#hub .primary {
+  padding: 0 15px;
+}
+.hub-cards,
+#hub-fields {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.hub-cards button {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px 20px;
+  font-size: 13px;
+}
+.hub-cards button:hover {
+  border-color: #4aa997;
+}
+.hub-cards span {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.hub-cards svg {
+  border-radius: 8px;
+  color: #007d70;
+  background: #e4f8f4;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+}
+.hub-cards button:nth-child(2) svg {
+  background: #eeeafb;
+  color: #725fc1;
+}
+.hub-cards button:nth-child(3) svg {
+  background: #eaf2ff;
+  color: #406cb5;
+}
+.hub-cards button:nth-child(4) svg {
+  background: #fff6e2;
+  color: #966817;
+}
+.hub-cards strong {
+  font-size: 26px;
+  letter-spacing: -1px;
+  font-weight: 670;
+}
+.hub-cards small {
+  font-weight: 480;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: left;
+}
+.hub-drivers {
+  padding: 16px 20px;
+  margin-top: 17px;
+}
+.hub-drivers .title {
+  gap: 12px;
+  justify-content: flex-start;
+}
+.hub-drivers .title h2 {
+  margin-right: auto;
+}
+[data-company="zoom"] .hub-outlook {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  padding: 14px 0;
+}
+[data-company="zoom"] .hub-outlook button {
+  padding: 0 clamp(12px, 2vw, 30px);
+  text-align: left;
+  justify-content: space-between;
+}
+[data-company="zoom"] .hub-outlook button + button {
+  border-left: 1px solid #39546c;
+}
+[data-company="zoom"] .hub-outlook button span:last-child {
+  text-align: right;
+}
+[data-company="zoom"] .hub-outlook small {
+  display: block;
+  color: #c5d9e9;
+  font-size: 11px;
+  font-weight: 450;
+  margin-top: 4px;
+}
+[data-company="zoom"] .hub-outlook button:last-child strong {
+  color: white;
+}
+#hub-reset,
+#hub-example,
+#hub-back {
+  font-size: 13px;
+  color: var(--accent);
+  padding: 5px 0;
+}
+#hub-reset {
+  margin-left: 12px;
+}
+#hub-fields {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 14px 0 8px;
+}
+#hub-fields small {
+  font-size: 11px;
+}
+@media (min-width: 1181px) {
+  [data-company="zoom"] #hub-fields {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  [data-company="zoom"] #hub-fields label {
+    min-height: 30px;
+    display: flex;
+    align-items: flex-end;
+  }
+}
+@media (min-width: 741px) and (max-width: 1180px) {
+  [data-company="zoom"] #hub-fields {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+#hub [role="alert"]:not(:empty) {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #a1293e;
+}
+.hub-help,
+.hub-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--muted);
+  gap: 6px 16px;
+  justify-content: space-between;
+  line-height: 1.5;
+  font-size: 12px;
+}
+.hub-foot {
+  padding: 14px 0 26px;
+}
+#hub .forecast .title {
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+}
+#hub .hint {
+  margin-left: auto;
+}
+.hub-status {
+  font-size: 12px;
+  font-weight: 560;
+  color: #006c60;
+  background: #e4f8f3;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.hub-status::before {
+  content: "✓ ";
+  font-weight: 700;
+}
+.hub-compare {
+  max-height: 62vh;
+}
+.hub-compare thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.hub-compare thead th:first-child {
+  z-index: 3;
+}
+.hub-compare td {
+  padding: 0 9px;
+}
+dialog .hub-compare tbody td button:is([data-case], [data-base]) {
+  padding: 10px 0;
+  color: var(--accent);
+}
+.hub-compare .hub-start > * {
+  background: #eef7f6;
+  font-weight: 650;
+}
+#hub-scroll {
+  scroll-padding-left: 235px;
+}
+#hub-table th:first-child {
+  width: 220px;
+  min-width: 220px;
+}
+#hub-table thead th:not(:first-child) {
+  padding: 0;
+  min-width: 86px;
+}
+#hub-table thead button {
+  width: 100%;
+  padding: 10px;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 650;
+}
+#hub-table small {
+  font-size: 10px;
+  font-weight: 500;
+}
+#hub-table .hub-future {
+  background: #f3fbf9;
+}
+#hub-table thead .hub-future {
+  color: #006758;
+  background: #e5f6f2;
+}
+#hub-table .hub-estimate {
+  background: #fff9ed;
+}
+#hub-table thead .hub-estimate,
+#hub-table .hub-total .hub-estimate {
+  background: #fff0d5;
+  color: #854b06;
+}
+#hub-table .hub-boundary {
+  border-left: 2px solid #58b5a5;
+}
+#hub-table .hub-total > * {
+  font-weight: 660;
+  background: #f5f8fc;
+}
+#hub-table .hub-total .hub-future {
+  background: #e9f6f2;
+}
+#hub-table tbody .hub-focus {
+  background: #dff4ee;
+  color: #035b50;
+}
+#hub-table thead .hub-focus {
+  background: #04796d;
+  color: white;
+}
+#hub-table button:hover,
+#hub-table button:focus-visible {
+  background: #ccf1e9;
+  color: #005c51;
+  box-shadow: inset 0 0 0 1px #1b9884;
+}
+.hub-delta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px;
+  align-items: center;
+  margin: 14px 0;
+  padding: 12px;
+  background: #f5f8fc;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.hub-delta b {
+  font-weight: 600;
+  text-align: right;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.hub-trail {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.hub-note:not(:empty) {
+  margin: 14px 0;
+}
+@media (max-width: 1020px) {
+  .bar {
+    gap: 12px;
+  }
+  .model-label {
+    font-size: 12px;
+    padding-left: 12px;
+  }
+  #hub-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hub-cards button {
+    padding: 13px 11px;
+  }
+  .hub-cards strong {
+    font-size: 22px;
+  }
+  #hub .heading {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 880px) {
+  [data-company="zoom"] .hub-outlook {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 14px;
+  }
+  [data-company="zoom"] .hub-outlook button {
+    font-size: 13px;
+    padding: 9px 0;
+    width: 100%;
+  }
+  [data-company="zoom"] .hub-outlook button + button {
+    border-left: 0;
+    border-top: 1px solid #39546c;
+  }
+  [data-company="zoom"] .hub-outlook strong {
+    font-size: 18px;
+  }
+  .bar {
+    height: auto;
+    padding: 12px 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .bar .model-label {
+    order: 1;
+    width: 100%;
+    border: 0;
+    padding: 0;
+  }
+  #hub .hint {
+    display: none;
+  }
+  .hub-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+@media (max-width: 740px) {
+  .hub-outlook {
+    padding: 10px 12px;
+    gap: 4px 6px;
+    font-size: 12px;
+  }
+  .hub-outlook button:where(:first-child) {
+    width: 100%;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+  .hub-outlook b {
+    font-size: 13px;
+  }
+  .hub-window {
+    margin-left: 0;
+    font-size: 11px;
+  }
+  #hub-price {
+    margin-left: 0;
+  }
+  #hub .actions {
+    flex-wrap: wrap;
+  }
+  .bar #guide {
+    margin-left: auto;
+  }
+  #model {
+    order: 2;
+    width: 100%;
+    margin: 2px 0 0;
+  }
+  #hub .heading p {
+    font-size: 12px;
+  }
+  #hub .actions {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  #hub .actions .primary {
+    margin-left: auto;
+    padding: 0 9px;
+  }
+  #hub-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+    margin-top: 6px;
+  }
+  .hub-drivers {
+    padding: 12px;
+  }
+  .hub-drivers .title {
+    gap: 8px;
+  }
+  .hub-drivers h2 {
+    flex: 1;
+  }
+  #hub-reset {
+    order: 0;
+    margin: 0;
+    font-size: 12px;
+  }
+  .hub-drivers .title label,
+  .hub-drivers .title select {
+    order: 1;
+  }
+  .hub-drivers .title label {
+    margin-left: auto;
+  }
+  .hub-cards button {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .hub-cards strong {
+    font-size: 20px;
+  }
+  .hub-cards small {
+    font-size: 11px;
+  }
+  .hub-cards svg {
+    display: none;
+  }
+  #hub .forecast .title {
+    padding: 12px;
+    gap: 8px;
+  }
+  #hub .switch {
+    width: 100%;
+  }
+  #hub .switch button {
+    padding: 0 4px;
+    min-height: 36px;
+  }
+  #hub-table th:first-child {
+    min-width: 120px;
+    max-width: 132px;
+    white-space: normal;
+    padding: 6px 8px;
+  }
+  #hub-table thead th:not(:first-child) {
+    min-width: 85px;
+  }
+  #hub-table tbody td button[data-cell] {
+    padding: 13px 6px;
+  }
+  #hub-scroll {
+    scroll-padding-left: 135px;
+  }
+  #body .hub-compare tr th:first-child {
+    max-width: 112px;
+    white-space: normal;
+  }
+}
+@media (max-width: 360px) {
+  #hub .actions select {
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+  #hub-table th:first-child {
+    min-width: 102px;
+    max-width: 102px;
+    overflow-wrap: anywhere;
+  }
+  #hub-table thead th:not(:first-child) {
+    min-width: 80px;
+  }
+  #hub-table thead th button {
+    padding: 10px 6px;
+  }
+}
+@media (max-width: 520px) {
+  [data-company="zoom"] h1 {
+    font-size: clamp(20px, 6.35vw, 24px);
+  }
+  :where([data-company="zoom"]) h1 span {
+    white-space: nowrap;
+  }
+  [data-company="zoom"] #hub-scroll {
+    container-type: inline-size;
+  }
+  [data-company="zoom"] #hub-table {
+    --label-width: clamp(102px, 34cqw, 132px);
+  }
+  [data-company="zoom"] #hub-table th:first-child {
+    width: var(--label-width);
+    min-width: var(--label-width);
+    max-width: var(--label-width);
+  }
+  [data-company="zoom"] #hub-table thead th:not(:first-child) {
+    min-width: calc((100cqw - var(--label-width)) / 2);
+  }
+  .hub-drivers .title h2 {
+    min-width: 50%;
+  }
+  .hub-drivers .title label {
+    margin: 0;
+  }
+  #hub .actions label {
+    width: 100%;
+  }
+  .hub-cards strong {
+    font-size: clamp(16px, 5vw, 21px);
+  }
+  .hub-cards span {
+    font-size: 11px;
+  }
+}
